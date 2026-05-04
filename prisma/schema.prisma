@@ -1,0 +1,176 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id              String    @id @default(cuid())
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  name            String
+  phoneNumber     String?
+  email           String?
+  profilePicture  String?
+  tags           Tag[]
+  notes          Note[]
+  images         Image[]
+  videos         Video[]
+  audioFiles     AudioFile[]
+  documents      Document[]
+  links          Link[]
+  events         Event[]
+  locations      Location[]
+  contacts       Contact[]
+  organizations  Organization[]
+  interests      Interest[]
+  skills         Skill[]
+  accomplishments Accomplishment[]
+  awards         Award[]
+  publications   Publication[]
+  patents        Patent[]
+}
+
+model Tag {
+  id        String    @id @default(cuid())
+  name      String
+  profiles  Profile[]
+}
+
+model Note {
+  id        String    @id @default(cuid())
+  content   String
+  createdAt DateTime  @default(now())
+  profile   Profile   @relation(fields: [profileId], references: [id])
+  profileId String
+}
+
+model Image {
+  id        String    @id @default(cuid())
+  url       String
+  caption   String?
+  profile   Profile   @relation(fields: [profileId], references: [id])
+  profileId String
+}
+
+model Video {
+  id        String    @id @default(cuid())
+  url       String
+  caption   String?
+  profile   Profile   @relation(fields: [profileId], references: [id])
+  profileId String
+}
+
+model AudioFile {
+  id        String    @id @default(cuid())
+  url       String
+  caption   String?
+  profile   Profile   @relation(fields: [profileId], references: [id])
+  profileId String
+}
+
+model Document {
+  id        String    @id @default(cuid())
+  url       String
+  title     String
+  profile   Profile   @relation(fields: [profileId], references: [id])
+  profileId String
+}
+
+model Link {
+  id        String    @id @default(cuid())
+  url       String
+  title     String
+  profile   Profile   @relation(fields: [profileId], references: [id])
+  profileId String
+}
+
+model Event {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  date        DateTime
+  profile     Profile   @relation(fields: [profileId], references: [id])
+  profileId   String
+}
+
+model Location {
+  id        String    @id @default(cuid())
+  name      String
+  latitude  Float
+  longitude Float
+  profile   Profile   @relation(fields: [profileId], references: [id])
+  profileId String
+}
+
+model Contact {
+  id        String    @id @default(cuid())
+  name      String
+  email     String?
+  phone     String?
+  profile   Profile   @relation(fields: [profileId], references: [id])
+  profileId String
+}
+
+model Organization {
+  id        String    @id @default(cuid())
+  name      String
+  role      String?
+  profile   Profile   @relation(fields: [profileId], references: [id])
+  profileId String
+}
+
+model Interest {
+  id        String    @id @default(cuid())
+  name      String
+  profile   Profile   @relation(fields: [profileId], references: [id])
+  profileId String
+}
+
+model Skill {
+  id        String    @id @default(cuid())
+  name      String
+  level     String?
+  profile   Profile   @relation(fields: [profileId], references: [id])
+  profileId String
+}
+
+model Accomplishment {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  date        DateTime?
+  profile     Profile   @relation(fields: [profileId], references: [id])
+  profileId   String
+}
+
+model Award {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  date        DateTime?
+  profile     Profile   @relation(fields: [profileId], references: [id])
+  profileId   String
+}
+
+model Publication {
+  id          String    @id @default(cuid())
+  title       String
+  authors     String[]
+  date        DateTime?
+  url         String?
+  profile     Profile   @relation(fields: [profileId], references: [id])
+  profileId   String
+}
+
+model Patent {
+  id          String    @id @default(cuid())
+  title       String
+  number      String?
+  date        DateTime?
+  profile     Profile   @relation(fields: [profileId], references: [id])
+  profileId   String
+} 

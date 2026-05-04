@@ -1,0 +1,58 @@
+node_modules/
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.development
+.env.test
+.env.production
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Ignore build output
+.next/
+out/
+build/
+dist/
+
+# Prisma database files
+prisma/dev.db
+prisma/dev.db-journal
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Dependency directories
+.pnp
+.pnp.js
+
+# IDE/editor folders
+.vscode/
+.idea/
+*.swp
+
+# Coverage
+coverage/
+*.lcov
+
+# S3 cache (if used by the build)
+.cache/
+
+# Misc
+*.tgz
+
+# Ignore test output
+test-output/
+
+# Ignore snapshots (if used)
+__snapshots__/
